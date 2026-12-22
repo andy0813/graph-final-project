@@ -1,2 +1,2 @@
-專案展示網址：https://example.com/your-project/
-GitHub 公開儲存庫網址：https://github.com/your-account/your-project
+專案展示網址：https://andy0813.github.io/graph-final-project
+GitHub 公開儲存庫網址：https://github.com/andy0813/graph-final-project
