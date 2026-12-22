@@ -1,0 +1,6 @@
+{
+  "target": "and",
+  "k": 5,
+  "quick": true,
+  "recompute_features": true
+}

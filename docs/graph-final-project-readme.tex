@@ -1,0 +1,122 @@
+\documentclass[14pt]{extarticle}
+\usepackage[a4paper,top=1.6cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{array,tabularx,booktabs,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem,xeCJK,fancyhdr}
+\setmainfont{Arial}
+\setmonofont{Menlo}
+\setCJKmainfont{Microsoft JhengHei}[BoldFont=Microsoft JhengHei Bold]
+\setCJKmonofont{Microsoft JhengHei}
+\usepackage{hyperref}
+\definecolor{slate}{RGB}{42,69,102}
+\definecolor{headfill}{RGB}{234,240,246}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=slate,pdftitle={圖形理論期末專題說明書}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{14.5}{17}\selectfont\thepage\ / 4}
+\setlength{\footskip}{23pt}
+\parindent=0pt\parskip=5pt
+\emergencystretch=2em
+\renewcommand{\arraystretch}{1.2}
+\newcounter{specsection}
+\newcommand{\sectionhead}[1]{\stepcounter{specsection}\pdfbookmark[1]{#1}{section-\arabic{specsection}}\par\vspace{5pt}{\fontsize{18}{23}\selectfont\bfseries\color{slate}#1}\par}
+\newlist{tight}{itemize}{1}
+\setlist[tight]{leftmargin=1.4em,itemsep=4pt,topsep=3pt,parsep=0pt,label=\textbullet}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\fontsize{14.5}{20.5}\selectfont
+{\fontsize{24}{30}\selectfont\bfseries 期末專題說明書}\par
+{\fontsize{18}{24}\selectfont\bfseries\color{slate}圖論與 AI 應用於晶片邏輯合成\\電路圖與合成流程研究}\par
+圖形理論（Graph Theory）\par
+
+\textbf{2–4 人一組，佔學期總分 40\%。}完成程式實作、專案展示網頁與課堂展示，專題總分 100 分。
+
+\sectionhead{一、專題目標與研究要求}
+使用 OpenABC-D 電路圖與合成流程資料，自訂預測、排序、推薦、搜尋或結構分析任務。\textbf{研究須實際使用頂點、邊、路徑或子圖，說明圖論概念在方法或證據中的作用。}
+
+\textbf{研究問題與假設：}各組提出一個明確問題，說明研究假設及其圖論依據，自訂模型、特徵與實驗方法。\textbf{歡迎以大型語言模型（LLM）、代理式人工智慧（Agentic AI），或結合 LLM 與圖神經網路（GNN）的方法，探索電路圖與合成流程問題。}
+
+\textbf{比較基準：}自行選擇至少一個合理基準，例如簡單圖特徵、隨機搜尋或既有方法，說明它為何能回答研究問題，並以基準結果呈現自訂方法的效果。
+
+\textbf{對照實驗：}至少設計兩組能驗證假設的比較，交代各比較改變什麼、固定什麼，以及預期觀察到的結果。可共用同一比較基準，但不能只有無目的的參數搜尋。
+
+\textbf{分析要求：}比較各設定與各電路的表現，解釋假設是否獲得支持、效果差異與失敗原因。結論須有實驗證據，不以單一分數決定專題優劣。
+
+\textbf{圖論研究方向舉例：}
+\begin{tight}
+\item 結構與合成效果：分析頂點連接的邊數、最長路徑或子圖形態與結果的關係。
+\item 圖引導推薦與搜尋：依電路圖特徵推薦流程，或在有限答案查詢次數內找出較佳流程。
+\item 圖表示比較：研究反相邊、訊號方向、鄰居聚合或圖彙整方式的影響。
+\item 電路相似度與分群：研究圖結構相近的電路是否偏好相近的流程；隨附僅 27 個電路，須控制結論範圍。
+\item LLM＋GNN：結合圖表示與序列表示，研究預測或推薦效果。Agentic AI 可呼叫圖分析工具規劃搜尋；LLM 可比較圖結構的文字表示。須清楚呈現圖結構的作用。
+\end{tight}
+
+\newpage
+\sectionhead{二、原始論文與資料集提供什麼}
+原始論文為 \href{https://arxiv.org/abs/2110.11292}{OpenABC-D: A Large-Scale Dataset for Machine Learning Guided Integrated Circuit Synthesis}。它提供公開資料與研究範例，供研究者探索如何以機器學習協助電路邏輯最佳化。
+
+\begin{tight}
+\item \textbf{論文目的：}建立公開且附有實際結果的電路圖資料集，支持電路最佳化方法的研究與比較。
+\item \textbf{資料產生：}使用 \href{https://people.eecs.berkeley.edu/~alanmi/abc/}{ABC 邏輯合成工具 [1]}，對電路依序執行不同操作，保持功能相同並調整圖結構。每個電路使用 1500 組操作序列，每組 20 次操作。
+\item \textbf{官方資料內容：}包含初始、中間與最終的 \href{https://arxiv.org/html/2110.11292#S1.SS1}{AIG（And-Inverter Graph）[2]}，以及 AND 閘個數、路徑長度、面積與延遲等結果。AIG 是有向非循環圖：內部頂點表示雙輸入 AND 閘，邊可帶反相屬性；輸入端與輸出端也屬於圖的頂點。
+\item \textbf{原論文示範任務：}根據初始電路圖與操作序列，預測執行後的流程品質。這是資料使用的範例；本專題可自訂具有圖論核心的預測、排序、推薦、搜尋或結構分析任務。
+\item \textbf{本專題素材：}隨附 27 個電路的初始圖、操作序列、實際結果與切分資料，保留在 \file{openabc_data/}。亦可由 \href{https://github.com/NYU-MLDA/OpenABC}{OpenABC 原始儲存庫}及其官方資料連結自行選取其他資料。擴充資料另存，須交代來源、版本、授權、前處理與切分方式；研究方法、指標與實驗程式由各組設計。
+\end{tight}
+
+原論文的模型與示範任務可作為研究起點。使用官方程式、模型或其他第三方資源時，須標示來源並說明自行完成的貢獻。
+
+\newpage
+\sectionhead{三、繳交與展示}
+每組 2–4 人，自訂研究任務；方法與實驗程式由各組完成。
+
+\textbf{2026/12/23（三）19:00 前，由組長統一於新雲端數位學習平台上傳以下三項：}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt,topsep=3pt,parsep=0pt]
+\item \file{url.txt}：依 \file{url_template.txt} 填入專案展示網頁網址與 GitHub 公開儲存庫網址；儲存庫須提供程式碼及可重現的執行方式。
+\item 簡報檔：上傳 \file{.pptx} 格式的專題簡報。
+\item \file{members.txt}：依 \file{members_template.txt} 填寫組別編號、組長姓名及全體成員學號與姓名。
+\end{enumerate}
+
+\textbf{專案展示網頁：}
+\begin{tight}
+\item 網頁須可透過繳交的網址直接瀏覽，清楚呈現專題名稱、研究問題與圖論依據、資料來源、方法、指標及至少兩組對照實驗。
+\item 使用圖表與必要的操作示範呈現結果、失敗分析與限制，並提供程式執行方式、成員分工、AI 使用揭露與參考文獻。
+\item 圖表、公式及引用文字須標示來源；自行製作或修改者亦須註明。資料引用 OpenABC-D 論文與 DOI，使用官方程式碼時須明確標示範圍。
+\item 網頁內容與研究結論須由組員查核並能於現場說明。使用 AI 協助製作網頁時，須揭露工具名稱、使用範圍與查核方式。
+\end{tight}
+
+\textbf{期末展示：}2026/12/24（四）與 2026/12/31（四）課堂時間，梯次與順序另行公布；兩次皆須出席。每組 30 分鐘，含專題介紹、現場示範與問答，時間分配自訂。全員須上場，每人至少負責一段專題介紹或問答。
+
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}X@{}}
+\toprule
+\rowcolor{headfill}\textbf{項目} & \textbf{截止／日期}\\
+\midrule
+專題繳交 & 2026/12/23（三）19:00，由組長上傳 url.txt、.pptx 簡報及 members.txt\\
+期末展示 & 2026/12/24（四）、12/31（四）\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\sectionhead{四、評分}
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}p{1.8cm}X@{}}
+\toprule
+\rowcolor{headfill}\textbf{項目} & \textbf{配分} & \textbf{評分重點}\\
+\midrule
+程式實作 & 20 分 & 方法正確且運用圖結構；比較基準與對照實驗完整；可執行及重現；來源與授權清楚。\\
+專案展示網頁 & 20 分 & 網址可瀏覽、內容完整；圖論依據、方法與實驗證據清楚；圖表、來源、失敗分析及 AI 揭露完整。\\
+展示與問答 & 60 分 & 30 分鐘內完成；現場示範可執行；能解釋實驗設計、結果差異與失敗原因；全員參與、分工明確。\\
+\bottomrule
+\end{tabularx}
+
+專題總分 100 分，換算學期總分 40\%。未講完或展示完的內容不列入評分，時間掌握納入展示與問答。
+
+\textbf{研究成果延伸：}教師將於評分完成後，邀請至多 3 組進一步深化研究、撰寫論文，並投稿至國際會議。
+
+\sectionhead{資料來源與參考資源}
+\begin{tight}
+\item [1] ABC 工具：\url{https://people.eecs.berkeley.edu/~alanmi/abc/}
+\item [2] OpenABC-D 論文（AIG 定義見第 1.1 節）：\url{https://arxiv.org/abs/2110.11292}
+\item 官方程式碼：\url{https://github.com/NYU-MLDA/OpenABC}
+\item 資料集 DOI：\url{https://doi.org/10.5281/zenodo.6399454}
+\end{tight}
+\end{document}

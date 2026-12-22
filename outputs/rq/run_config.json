@@ -1,0 +1,122 @@
+{
+  "features": [
+    "log_nodes",
+    "log_edges",
+    "log_and",
+    "internal_ratio",
+    "log_depth",
+    "depth_p50_log",
+    "depth_p95_log",
+    "fanout_mean_log",
+    "fanout_std_log",
+    "fanout_max_log",
+    "fanout_gini",
+    "ninv_ratio"
+  ],
+  "models": {
+    "A_recipe_only": [
+      true,
+      null,
+      false
+    ],
+    "B_graph_only": [
+      false,
+      [
+        "log_nodes",
+        "log_edges",
+        "log_and",
+        "internal_ratio",
+        "log_depth",
+        "depth_p50_log",
+        "depth_p95_log",
+        "fanout_mean_log",
+        "fanout_std_log",
+        "fanout_max_log",
+        "fanout_gini",
+        "ninv_ratio"
+      ],
+      false
+    ],
+    "C_graph_recipe": [
+      true,
+      [
+        "log_nodes",
+        "log_edges",
+        "log_and",
+        "internal_ratio",
+        "log_depth",
+        "depth_p50_log",
+        "depth_p95_log",
+        "fanout_mean_log",
+        "fanout_std_log",
+        "fanout_max_log",
+        "fanout_gini",
+        "ninv_ratio"
+      ],
+      false
+    ],
+    "C_minus_path": [
+      true,
+      [
+        "log_nodes",
+        "log_edges",
+        "log_and",
+        "internal_ratio",
+        "fanout_mean_log",
+        "fanout_std_log",
+        "fanout_max_log",
+        "fanout_gini",
+        "ninv_ratio"
+      ],
+      false
+    ],
+    "C_minus_fanout": [
+      true,
+      [
+        "log_nodes",
+        "log_edges",
+        "log_and",
+        "internal_ratio",
+        "log_depth",
+        "depth_p50_log",
+        "depth_p95_log",
+        "ninv_ratio"
+      ],
+      false
+    ],
+    "C_designID": [
+      true,
+      null,
+      true
+    ]
+  },
+  "experiments": [
+    [
+      "E1",
+      "A_recipe_only",
+      "C_graph_recipe",
+      "add graph features"
+    ],
+    [
+      "E2",
+      "B_graph_only",
+      "C_graph_recipe",
+      "add recipe features"
+    ],
+    [
+      "E3",
+      "C_minus_path",
+      "C_graph_recipe",
+      "add path features"
+    ],
+    [
+      "E4",
+      "C_minus_fanout",
+      "C_graph_recipe",
+      "add fan-out features"
+    ]
+  ],
+  "learner": "StandardScaler + Ridge, alpha in 1e-3..1e5 chosen by GroupKFold(5)",
+  "target": "log(area), log(delay)",
+  "loo": false
+}

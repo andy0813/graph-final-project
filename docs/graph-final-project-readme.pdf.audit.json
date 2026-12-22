@@ -1,0 +1,24 @@
+{
+  "pages": 4,
+  "minimum_text_pt": 14.391900062561035,
+  "fonts": [
+    "Arial-BoldMT",
+    "ArialMT",
+    "Menlo-Regular",
+    "MicrosoftJhengHeiBold",
+    "MicrosoftJhengHeiRegular"
+  ],
+  "cjk_fonts": [
+    "MicrosoftJhengHeiBold",
+    "MicrosoftJhengHeiRegular"
+  ],
+  "issues": [],
+  "limitations": "Font audit covers extractable text. Inspect image formulas, clipping and overlaps visually.",
+  "version": "v1.1.10",
+  "source": "graph-final-project-readme.tex",
+  "audit_engine": "course-creator/scripts/export_pdf.py:audit_pdf",
+  "expected_pages": 4,
+  "source_sha256": "699231e0b68b1b1f54d3f49635a9b4c1171a17b58d3ffce8637479bebb286eb7",
+  "config_sha256": "c514b45c439614aeb46645426180a77f40ba5648ab39710ca080133c65b3c1fa",
+  "pdf_sha256": "3ef92ad2bd3ce92406f94e14cec076b1328699f23da1a6c7336b55fb53db1aff"
+}
